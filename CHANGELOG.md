@@ -7,6 +7,8 @@
   `insert_reserve()` calls with any other length, which could silently overwrite neighboring
   entries. They now panic before anything is written.
 * Improve performance of large commits, such as bulk loads.
+* Fix a performance regression, introduced in 4.2.0, where a commit could slow down later reads that
+  miss the cache, when the cache is full.
 
 ## 5.0.1 - 2026-12-02
 * Change `Builder::set_check_integrity_on_open()` to apply to read-only opens (i.e. `open_read_only()`
